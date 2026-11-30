@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Model Is a Dependency — Denis Baciu</title>
+<meta name="description" content="A model upgrade deserves the same scrutiny as a database driver upgrade: unchanged method signatures do not prove unchanged behaviour.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-model-dependency.html">
+<meta property="og:title" content="Your Model Is a Dependency">
+<meta property="og:description" content="A model upgrade deserves the same scrutiny as a database driver upgrade: unchanged method signatures do not prove unchanged behaviour.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-model-dependency.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/134e6558622ff231.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Your Model Is a Dependency",
+  "description": "A model upgrade deserves the same scrutiny as a database driver upgrade: unchanged method signatures do not prove unchanged behaviour.",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "url": "https://denisbaciu.com/writing/2026-11-model-dependency.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-model-dependency.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/134e6558622ff231.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Your Model Is a Dependency</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7533078528079077376">original ↗</a><br>
+  published: 2026-11-30 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/134e6558622ff231.jpg" alt="Your Model Is a Dependency" loading="lazy" decoding="async">
+</figure>
+
+<p>A model upgrade deserves the same scrutiny as a database driver upgrade: unchanged method signatures do not prove unchanged behaviour.</p>
+
+<p>That is the detail I care about in “Your Model Is a Dependency”: testing behavioural changes before promoting an upgrade. For enterprise teams, compatibility is more than whether the application still starts.</p>
+
+<p>With a database driver, connection success tells you little about whether transaction handling still meets your requirements. With an LLM, a valid JSON response tells you little about whether the answer is still grounded in retrieved evidence.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-77ec012a6ba2.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>I’d apply the same release discipline:</p>
+
+<p>- Pin the complete model configuration, not just its name. You need a reproducible baseline before a comparison means anything.
+- Run old and new configurations against the same representative cases. The article recommends McNemar’s test for statistical upgrade testing; that still requires meaningful pass/fail criteria.
+- Assign an owner to the upgrade decision and define an exit path before the dependency becomes difficult to replace.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-a466decf0175.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>The article’s supply-chain framing makes the database-driver analogy useful: a model is a component whose changes need evidence and ownership, not an external service we assume will keep behaving. Successful integration is the beginning of dependency management, not the end.</p>
+
+<p>https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html?utm_source=tldrit</p>
+
+<p class="source-link">Originally covered at <a href="https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html" rel="noopener">cesarsotovalero.net ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
