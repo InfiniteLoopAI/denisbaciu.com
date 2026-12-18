@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:24:57 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:25:18 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -69,6 +69,13 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-google-amazon-microsoft-three-api-estates.html</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
       <description>An API catalog can be consistent and still leave an AI agent guessing about how to get work done.</description>
+    </item>
+    <item>
+      <title>An API catalog is not an agent workflow</title>
+      <link>https://denisbaciu.com/writing/2026-11-api-catalog-not-agent-workflow.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-api-catalog-not-agent-workflow.html</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <description>A consistent API catalog is a baseline. AI agents also need explicit rules for action sequencing, spending, retries, and interface changes.</description>
     </item>
     <item>
       <title>United Airlines becomes the latest enterprise to shut its door to cust</title>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-google-explains-london-backup-generators-failed.html</guid>
       <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
       <description>Redundant power feeds and backup generators should keep a data centre running through a power failure. Google’s London outage shows why that expectation…</description>
-    </item>
-    <item>
-      <title>Is AI saving time or making work longer?</title>
-      <link>https://denisbaciu.com/writing/2026-11-ai-saving-time-making-work-longer.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-saving-time-making-work-longer.html</guid>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI adoption targets are the wrong productivity targets.</description>
     </item>
   </channel>
 </rss>
