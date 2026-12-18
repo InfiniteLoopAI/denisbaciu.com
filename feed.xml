@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:26:09 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:26:29 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -41,6 +41,13 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-aws-brings-anthropic-openai-models-premises.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>A common planning assumption is that adopting frontier models means moving inference to the public cloud.</description>
+    </item>
+    <item>
+      <title>Model upgrades need evidence, not just working interfaces</title>
+      <link>https://denisbaciu.com/writing/2026-11-model-upgrades-need-evidence-not-just.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-model-upgrades-need-evidence-not-just.html</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <description>I apply database-driver release discipline to model upgrades: reproducible configurations, behavioural tests, clear ownership and an exit path.</description>
     </item>
     <item>
       <title>Your Model Is a Dependency</title>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-use-test-driven-development-ai-agents.html</guid>
       <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
       <description>AI agents can increase implementation speed while leaving teams with more correctness to verify. That is the tension: generating code faster does not ma…</description>
-    </item>
-    <item>
-      <title>Faster AI implementation still needs agreed behaviour</title>
-      <link>https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html</guid>
-      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI agents can write code faster, but correctness still depends on agreed behaviour. Why I think EXACT is worth evaluating beyond implementation speed.</description>
     </item>
   </channel>
 </rss>

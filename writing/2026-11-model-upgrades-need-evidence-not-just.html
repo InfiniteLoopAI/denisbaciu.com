@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model upgrades need evidence, not just working interfaces — Denis Baciu</title>
+<meta name="description" content="I apply database-driver release discipline to model upgrades: reproducible configurations, behavioural tests, clear ownership and an exit path.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-model-upgrades-need-evidence-not-just.html">
+<meta property="og:title" content="Model upgrades need evidence, not just working interfaces">
+<meta property="og:description" content="I apply database-driver release discipline to model upgrades: reproducible configurations, behavioural tests, clear ownership and an exit path.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-model-upgrades-need-evidence-not-just.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:modified_time" content="2026-11-30">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/134e6558622ff231.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Model upgrades need evidence, not just working interfaces",
+  "description": "I apply database-driver release discipline to model upgrades: reproducible configurations, behavioural tests, clear ownership and an exit path.",
+  "datePublished": "2026-11-30",
+  "dateModified": "2026-11-30",
+  "url": "https://denisbaciu.com/writing/2026-11-model-upgrades-need-evidence-not-just.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-model-upgrades-need-evidence-not-just.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/134e6558622ff231.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Model upgrades need evidence, not just working interfaces</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7533078528079077376">original ↗</a><br>
+  published: 2026-11-30 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/134e6558622ff231.jpg" alt="Model upgrades need evidence, not just working interfaces" loading="lazy" decoding="async">
+</figure>
+
+<p>A model upgrade deserves the same scrutiny as a database driver upgrade. Unchanged method signatures do not prove unchanged behaviour. An application can still start, make a request and receive a response while the dependency underneath it no longer meets the requirements that justified using it.</p>
+
+<p>That is the detail I care about in [Your Model Is a Dependency](https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html): testing behavioural changes before promoting an upgrade. For enterprise teams, compatibility is more than whether the application still starts. It includes whether the application continues to do the job it is responsible for.</p>
+
+<p>The database-driver analogy makes that distinction concrete. A successful connection establishes that the application can communicate with the database. It tells me little about whether transaction handling still meets my requirements. Those are separate questions, and the first cannot stand in for the second.</p>
+
+<p>With an LLM, a valid JSON response has a similarly limited meaning. It may satisfy the expected structure without answering the question correctly or staying grounded in retrieved evidence. If grounding is part of the application’s requirements, checking that the response parses is necessary but insufficient. <strong>Interface compatibility is not evidence of behavioural compatibility.</strong></p>
+
+<p>I would start an upgrade assessment by pinning the complete model configuration, not just its name. A comparison needs a reproducible baseline: a clear record of what was running before and what is proposed to run next. Otherwise, an apparent difference in model behaviour may be difficult to separate from other configuration changes.</p>
+
+<p>The practical point is to make the thing being tested identifiable. A model name alone is not a complete description of how an application uses it. I want the relevant settings and surrounding instructions captured well enough that the old and new configurations can be compared deliberately, rather than reconstructed from memory after a surprising result.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-77ec012a6ba2.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>I would then run both configurations against the same representative cases. Using the same cases matters because the comparison should concern the dependency change, not a difference in the work presented to it. Representative matters because a collection of easy examples can show that an integration works without testing the behaviour the application actually relies on.</p>
+
+<p>Those cases need meaningful pass/fail criteria. For an application expected to answer from retrieved evidence, a passing result cannot mean only that the output is valid JSON. It must also reflect the grounding requirement. I would define that requirement before reviewing the upgrade’s results, so that the decision is not shaped by whichever outputs happen to look convincing.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-a466decf0175.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>The article recommends McNemar’s test for statistical upgrade testing. That recommendation still depends on what the test results mean. A statistical comparison of paired pass/fail outcomes cannot repair criteria that measure the wrong thing. If the criteria only check response structure, the comparison tells me about response structure, not whether the answers remain supported by evidence.</p>
+
+<p>I would also assign an owner to the upgrade decision. Producing test results and deciding whether to promote a change are related but different responsibilities. Someone needs to judge the evidence against the application’s requirements and be accountable for accepting the change. An upgrade should not become the default simply because integration work is complete.</p>
+
+<p>Alongside that ownership, I would define an exit path before the dependency becomes difficult to replace. The question is not only whether the new configuration is acceptable now. It is also what the team can do if it stops being acceptable. That deserves consideration while replacement remains a design choice, rather than only after the application has become tightly tied to the component.</p>
+
+<p>The article’s supply-chain framing is what makes the database-driver analogy useful to me. A model is a component whose changes need evidence and ownership, not an external service we assume will keep behaving. Successful integration is the beginning of dependency management, not the end.</p>
+
+<p class="source-link">Originally covered at <a href="https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html" rel="noopener">cesarsotovalero.net ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
