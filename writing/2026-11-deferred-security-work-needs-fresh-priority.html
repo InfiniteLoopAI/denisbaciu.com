@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why deferred security work needs a fresh priority review — Denis Baciu</title>
+<meta name="description" content="AI changes the cost of leaving systems exposed. I would review accepted risks and fund targeted remediation before adding scanners or approving rewrites.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-deferred-security-work-needs-fresh-priority.html">
+<meta property="og:title" content="Why deferred security work needs a fresh priority review">
+<meta property="og:description" content="AI changes the cost of leaving systems exposed. I would review accepted risks and fund targeted remediation before adding scanners or approving rewrites.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-deferred-security-work-needs-fresh-priority.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-09">
+<meta property="article:modified_time" content="2026-11-09">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/7784457953f826a5.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Why deferred security work needs a fresh priority review",
+  "description": "AI changes the cost of leaving systems exposed. I would review accepted risks and fund targeted remediation before adding scanners or approving rewrites.",
+  "datePublished": "2026-11-09",
+  "dateModified": "2026-11-09",
+  "url": "https://denisbaciu.com/writing/2026-11-deferred-security-work-needs-fresh-priority.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-deferred-security-work-needs-fresh-priority.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/7784457953f826a5.png",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://hitesh.in/2026/ai-raised-the-interest-on-technical-debt/"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Why deferred security work needs a fresh priority review</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7525467381104820224">original ↗</a><br>
+  published: 2026-11-09 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/7784457953f826a5.png" alt="Why deferred security work needs a fresh priority review" loading="lazy" decoding="async">
+</figure>
+
+<p>Deferred security work deserves a fresh priority review. That does not mean every legacy system suddenly needs replacing, or that every decision to accept a risk was wrong. It means the assumptions behind those decisions may have changed. I would look at those assumptions again before treating another quarter of delay as business as usual.</p>
+
+<p>The useful point in [AI just raised the interest rate on your technical debt](https://hitesh.in/2026/ai-raised-the-interest-on-technical-debt/) is the asymmetry: AI accelerates vulnerability discovery and makes exploit development cheaper, while remediation still moves at human speed. Finding a problem and fixing it are different kinds of work. Making the first faster does not automatically make the second faster.</p>
+
+<p>Remediation still needs someone to understand the affected service, decide what to change, test that change, and get it safely into production. Those steps compete with other work and depend on finite capacity. For enterprise teams, this changes the economics of leaving an exposed service untouched. The effort required to fix it may not have fallen, but the conditions under which it remains exposed may have become less forgiving.</p>
+
+<p>An accepted risk is a decision made under particular conditions, not a permanent property of a system. If the decision depended partly on how difficult a weakness would be to discover or exploit, cheaper discovery and exploitation are relevant. They do not settle the priority on their own, but they are a reason to reopen the decision.</p>
+
+<p>I would not turn that argument into a blanket instruction to put security ahead of product delivery. An AI-driven threat narrative is not enough to justify moving every security ticket to the front of the queue. A rushed migration can introduce failures of its own. Replacing something old is not automatically safer than making a targeted change to something understood.</p>
+
+<p>Nor does a larger vulnerability backlog tell me which systems create the greatest business exposure. It tells me there are more recorded findings. Those findings still need to be interpreted in the context of where the systems sit, how they can be reached, and what a successful exploit would affect. <strong>The constraint is finite remediation capacity; reprioritizing everything does not resolve it.</strong></p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-76782a8bfa34.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>That is why I would revisit deferred security tickets and accepted risks before adding another scanning tool. More discovery may be useful, but it does not answer what should happen to the exposure already known. I would first establish whether the existing backlog reflects current conditions and whether the reasons for deferring work still hold.</p>
+
+<p>I would start with internet-facing services. For each one, I would confirm ownership and whether it still serves a business purpose. If it does not, I would retire it. That is a narrower decision than a broad rewrite: remove exposure that no longer supports useful work, rather than preserve it simply because the service is already running.</p>
+
+<p>For the services that remain, I would prioritize using exposure, exploitability, business impact, and compensating controls. Exposure concerns how reachable the service is. Exploitability concerns how practical it is to use a weakness. Business impact concerns what could be disrupted or compromised. Compensating controls matter because they may limit the opportunity for exploitation or its consequences. Ticket age belongs in the review, but it cannot substitute for those judgments.</p>
+
+<p>I would also give every accepted risk an owner and a review date. Someone needs to be accountable for checking whether the acceptance still makes sense, and there needs to be a point at which that check happens. Otherwise, a decision to defer can quietly become an indefinite arrangement, even as the service or the threat conditions change.</p>
+
+<p>For tracking, I would put remediation lead time alongside the age of unresolved high-risk exposure. The first shows how long the path from finding to verified fix takes. The second keeps attention on serious exposure that remains open. Looking at both helps distinguish progress through the queue from leaving the most consequential risks unresolved.</p>
+
+<p>I would fund this targeted work before approving a broad rewrite. The aim is not to turn every security concern into an emergency. It is to make deliberate choices with current assumptions: reduce the exposed surface, then shorten the path from finding to verified fix.</p>
+
+<p class="source-link">Originally covered at <a href="https://hitesh.in/2026/ai-raised-the-interest-on-technical-debt/" rel="noopener">hitesh.in ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
