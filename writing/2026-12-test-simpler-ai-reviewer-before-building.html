@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test a simpler AI reviewer before building more tooling — Denis Baciu</title>
+<meta name="description" content="I’d test AI code review on historical defects and validated changes before investing in custom tooling, measuring useful findings and engineer time.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-12-test-simpler-ai-reviewer-before-building.html">
+<meta property="og:title" content="Test a simpler AI reviewer before building more tooling">
+<meta property="og:description" content="I’d test AI code review on historical defects and validated changes before investing in custom tooling, measuring useful findings and engineer time.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-12-test-simpler-ai-reviewer-before-building.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:modified_time" content="2026-12-07">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/0edf5c13f6822285.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Test a simpler AI reviewer before building more tooling",
+  "description": "I’d test AI code review on historical defects and validated changes before investing in custom tooling, measuring useful findings and engineer time.",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "url": "https://denisbaciu.com/writing/2026-12-test-simpler-ai-reviewer-before-building.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-12-test-simpler-ai-reviewer-before-building.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/0edf5c13f6822285.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://www.anthropic.com/research/finding-logic-bugs"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Test a simpler AI reviewer before building more tooling</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7535615229867520001">original ↗</a><br>
+  published: 2026-12-07 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/0edf5c13f6822285.jpg" alt="Test a simpler AI reviewer before building more tooling" loading="lazy" decoding="async">
+</figure>
+
+<p>Before I build a more elaborate AI bug-finding pipeline, I’d test whether a simpler reviewer earns its place. The first question is not how many techniques I can combine. It is whether a reviewer can find defects that matter, explain them well enough to check, and do so without consuming more engineering attention than the findings justify.</p>
+
+<p>Anthropic’s [Finding logic bugs without general-purpose bug oracles](https://www.anthropic.com/research/finding-logic-bugs) gives me a reason to run that test. In its evaluation, agentic code review outperformed more complex fuzzing and symbolic-execution setups. The useful detail is that models identified implicit invariant violations without human guidance or specialized tooling. That is a narrower claim than saying AI review is ready for production, but it is worth examining.</p>
+
+<h2>Why a simpler reviewer is worth testing</h2>
+
+<p>For a legacy backend, implicit invariants are a meaningful target. An invariant is a condition the system is supposed to preserve. Some of those conditions are written down as assertions or captured in tests. Others live in the relationships between services and in assumptions that different parts of the code make about one another.</p>
+
+<p>Business rules are often scattered across services rather than expressed as assertions. That makes the review problem more than checking whether a local change looks reasonable. A change can appear consistent within one service while conflicting with a rule enforced elsewhere. A reviewer that can spot those inconsistencies is worth evaluating.</p>
+
+<p>This is why I would not start by assuming that more tooling is the answer. Fuzzing and symbolic execution may still have a place. But if a simpler review approach can identify relevant violations, I want to understand that contribution before investing in a custom setup. The evaluation supports testing the simpler option first, not dismissing the other techniques.</p>
+
+<h2>What the evaluation does not settle</h2>
+
+<p>The evaluation covered 21 historical logic bugs and target programs. That is promising evidence, not a production acceptance criterion. It shows useful capability within the evaluation; it does not establish what the reviewer will cost to operate on a particular backend or how reliably it will distinguish defects from acceptable changes.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-390481c1cf80.webp" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>Finding a historical defect also leaves an important question unanswered: how much engineer time will the reviewer consume on clean changes? A finding is not free just because generating it is automated. Someone still has to read the explanation, inspect the relevant code, and decide whether the concern is real.</p>
+
+<p>False positives, missing business context, and plausible but incorrect explanations can turn review assistance into another queue to manage. An explanation can sound coherent while resting on an assumption the system does not actually require. I would therefore treat the quality and cost of verification as part of the result, rather than as work outside the evaluation.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-14a7a3426625.webp" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<h2>The pilot I would run</h2>
+
+<p>I’d defer custom tooling and start with a read-only review pilot. I would use pre-fix versions of our historical business-logic defects, mixed with changes engineers have already validated. The historical defects would test whether the reviewer can recover useful findings. The validated changes would help expose the review burden that a collection of known bugs cannot show on its own.</p>
+
+<p>For each finding, I would require a reproducible failure or a specific violated invariant. A general suggestion that something might be wrong would not be enough. If the reviewer identifies an invariant, it needs to make clear what condition should hold and where the code breaks it. That gives an engineer something concrete to verify or reject.</p>
+
+<p><strong>I would measure confirmed defects, false positives, and engineer triage time—not comment volume.</strong> More comments do not necessarily mean better review. The useful question is whether the reviewer adds confirmed findings at a cost the team can accept. Those measures need to be considered together: finding real defects matters, but so does the effort spent sorting through everything else.</p>
+
+<p>I would keep existing tests and human approval throughout the pilot. The reviewer would be an additional source of evidence, not a replacement for either. I’d expand only if it finds useful defects at an acceptable review cost. Until then, a simpler, read-only evaluation is enough to answer the question that should come before a larger investment.</p>
+
+<p class="source-link">Originally covered at <a href="https://www.anthropic.com/research/finding-logic-bugs" rel="noopener">anthropic.com ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
