@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud recovery needs an independent path, not more providers — Denis Baciu</title>
+<meta name="description" content="Why cloud resilience depends on mapping shared dependencies, testing recovery without a code repository and keeping vendor-risk ownership clear.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-12-cloud-recovery-needs-independent-path-not.html">
+<meta property="og:title" content="Cloud recovery needs an independent path, not more providers">
+<meta property="og:description" content="Why cloud resilience depends on mapping shared dependencies, testing recovery without a code repository and keeping vendor-risk ownership clear.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-12-cloud-recovery-needs-independent-path-not.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-18">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/82826d4eb8c78f3b.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Cloud recovery needs an independent path, not more providers",
+  "description": "Why cloud resilience depends on mapping shared dependencies, testing recovery without a code repository and keeping vendor-risk ownership clear.",
+  "datePublished": "2026-12-18",
+  "dateModified": "2026-12-18",
+  "url": "https://denisbaciu.com/writing/2026-12-cloud-recovery-needs-independent-path-not.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-12-cloud-recovery-needs-independent-path-not.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/82826d4eb8c78f3b.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://www.itpro.com/it-infrastructure/cloud-services/too-big-to-fail-why-the-uks-cloud-dependency-is-becoming-a-regulatory-problem"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Cloud recovery needs an independent path, not more providers</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7539646776354562048">original ↗</a><br>
+  published: 2026-12-18 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/82826d4eb8c78f3b.jpg" alt="Cloud recovery needs an independent path, not more providers" loading="lazy" decoding="async">
+</figure>
+
+<p>October&#x27;s <code>Google Cloud</code> outage in the UK makes a practical case for checking recovery dependencies, not just cloud contracts. I would start with a straightforward question: if a service we depend on becomes unavailable, can we still use everything we need to restore our own service?</p>
+
+<p>That is a different question from how many providers we have contracted with. A supplier list tells us who we buy from. It does not necessarily tell us where those services run, what they share, or whether our recovery arrangements depend on the infrastructure that has just failed.</p>
+
+<p>The first step is to map critical SaaS vendors to their underlying clouds and regions. Separate suppliers can still share one <em>failure domain</em>: a common dependency through which a single disruption can affect several services. Commercial separation is not the same as operational independence. Two contracts may give us two suppliers without giving us two genuinely separate paths.</p>
+
+<p>I would use that map to examine the assumptions behind the recovery plan. Where several critical vendors depend on the same cloud or region, the plan needs to account for their being unavailable together. Considering each supplier in isolation can miss the combined effect, particularly when one of those services is needed to recover another.</p>
+
+<p>The same scrutiny should apply to the multi-cloud label. Having services in two clouds may separate some dependencies, but it does not establish that recovery is independent. If both environments rely on one code repository, losing access to that repository can still leave us unable to deploy fixes. The architecture has more than one cloud, but the deployment path still has a shared dependency.</p>
+
+<p>That distinction matters because keeping an existing service running and restoring a disrupted service are not the same task. Recovery may require a deployment, and that deployment depends on more than the destination environment being available. I would want to trace the path from the code repository through the deployment artifacts and tooling to the service we are trying to restore.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-f93642eea439.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p><strong>The useful test is whether we can restore service with the shared repository unavailable.</strong> That means testing the constraint directly, rather than assuming that a second cloud resolves it. Can we access the deployment artifacts we need? Is the tooling available and usable? Can we complete the recovery without relying on the repository becoming available again?</p>
+
+<p>I would then measure the time to restore service under those conditions. The point is not simply to confirm that a recovery option exists on paper. It is to establish whether the route works, which dependencies it still needs, and how long using it actually takes. A test that leaves the shared repository available does not answer that particular question.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-a16d7b29535a.jpg" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>There is also an ownership question. Regulatory oversight of critical cloud services does not remove banks&#x27; responsibility for managing their exposure to those services. Oversight and internal vendor-risk management address different responsibilities; the existence of one is not a reason to leave the other implicit.</p>
+
+<p>I would keep ownership explicit for understanding shared dependencies and assessing whether recovery arrangements are adequate. Otherwise, the supplier contract, the architecture diagram and the recovery test can each describe only part of the position, without anyone being clearly responsible for bringing those parts together.</p>
+
+<p>My priority would be a tested, independent recovery path over another provider logo on the architecture diagram. Another provider may be part of that path, but its presence is not the evidence. The evidence is being able to restore service when a dependency we normally rely on is unavailable.</p>
+
+<p>Source: [Too big to fail? Why the UK&#x27;s cloud dependency is becoming a regulatory problem](https://www.itpro.com/it-infrastructure/cloud-services/too-big-to-fail-why-the-uks-cloud-dependency-is-becoming-a-regulatory-problem), ITPro.</p>
+
+<p class="source-link">Originally covered at <a href="https://www.itpro.com/it-infrastructure/cloud-services/too-big-to-fail-why-the-uks-cloud-dependency-is-becoming-a-regulatory-problem" rel="noopener">itpro.com ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
