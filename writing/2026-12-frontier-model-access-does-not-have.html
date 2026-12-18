@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier model access does not have to mean cloud inference — Denis Baciu</title>
+<meta name="description" content="AWS AI Factories separate frontier model access from inference location, giving regulated firms another option without settling governance or cost.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-12-frontier-model-access-does-not-have.html">
+<meta property="og:title" content="Frontier model access does not have to mean cloud inference">
+<meta property="og:description" content="AWS AI Factories separate frontier model access from inference location, giving regulated firms another option without settling governance or cost.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-12-frontier-model-access-does-not-have.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-04">
+<meta property="article:modified_time" content="2026-12-04">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/b9b3a008770df464.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Frontier model access does not have to mean cloud inference",
+  "description": "AWS AI Factories separate frontier model access from inference location, giving regulated firms another option without settling governance or cost.",
+  "datePublished": "2026-12-04",
+  "dateModified": "2026-12-04",
+  "url": "https://denisbaciu.com/writing/2026-12-frontier-model-access-does-not-have.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-12-frontier-model-access-does-not-have.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/b9b3a008770df464.webp",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Frontier model access does not have to mean cloud inference</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7534573362925326336">original ↗</a><br>
+  published: 2026-12-04 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/b9b3a008770df464.webp" alt="Frontier model access does not have to mean cloud inference" loading="lazy" decoding="async">
+</figure>
+
+<p>A common planning assumption is that adopting frontier models means moving inference to the public cloud. I would no longer treat those as the same decision. Model capability matters, but so does where the model runs. Combining those questions too early can turn a deployment constraint into an apparent barrier to using the model at all.</p>
+
+<p><code>AWS AI Factories</code> now support <code>Claude</code> and <code>OpenAI</code> models through <code>Bedrock</code>, with inference running inside customers’ own data centers. The important shift is not simply that there is another way to deploy models. It is that access to those models can be considered separately from the location of inference.</p>
+
+<p><strong>Access to a frontier model and the location of inference are separate planning decisions.</strong> They still need to be assessed together before production, but one does not have to dictate the other from the outset. That distinction changes which options a team can reasonably investigate.</p>
+
+<p>For insurers and financial institutions, this creates another deployment option where sovereignty or security requirements constrain public-cloud inference. A team may have a reason to assess a model’s capability while also facing a requirement that makes public-cloud inference unsuitable. An on-premises option allows that assessment to proceed without treating cloud migration as a prerequisite.</p>
+
+<p>I would be careful about what follows from that. Another deployment option is not the same as an approved deployment. The relevant question is whether running inference in the customer’s data center addresses the specific requirement that was blocking adoption. A general preference for keeping things on premises is not a substitute for identifying that requirement and checking the proposed arrangement against it.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-47cf97054301.webp" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>That is why I would start with the documented barrier rather than the location itself. If public-cloud inference is the constraint, there is now another option to examine. If the unresolved issue is who can access the system, how its use is recorded, or who responds when something goes wrong, moving inference does not by itself answer the question.</p>
+
+<p>The second distinction is about the operating model. AWS is offering managed infrastructure, not simply handing over models for customers to self-host. Those are different propositions. The discussion therefore needs to cover not only where inference runs, but also which responsibilities sit with AWS and which remain with the customer.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-5b7043709401.png" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>I would not infer that division of responsibility from the word <em>managed</em>. Before treating the arrangement as ready for production, I would still require explicit ownership of access controls, audit trails, monitoring, and incident response. Each needs a named responsibility, rather than an assumption that either the provider or the internal team must be handling it.</p>
+
+<p>Those controls also need to make sense together. Access controls determine who is allowed to use the system; audit trails provide a record of its use. Monitoring and incident response need clear ownership so that detecting a problem leads to an accountable response. The inference location does not remove the need to establish those connections.</p>
+
+<p>The same caution applies to compliance and total cost. Managed infrastructure changes the operating-model discussion, but it does not establish compliance. That still requires assessing the actual arrangement against the applicable requirements. Nor does an on-premises deployment settle total cost: I would want to understand the infrastructure offering alongside the responsibilities and work the customer retains.</p>
+
+<p>I see this as a useful expansion of the available choices, not a reason to make on-premises inference the default. It gives teams a way to separate capability assessment from a cloud-migration assumption and then evaluate the deployment on its own terms. I would choose on-premises inference when it removes a documented adoption barrier—not as a substitute for production governance.</p>
+
+<p class="source-link">Originally covered at <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/" rel="noopener">aws.amazon.com ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
