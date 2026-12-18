@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agents need platform rules that can be enforced — Denis Baciu</title>
+<meta name="description" content="Permissions alone are not enough for AI agents. Platforms need explicit boundaries, observable state and reconciliation with clear human escalation.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html">
+<meta property="og:title" content="AI agents need platform rules that can be enforced">
+<meta property="og:description" content="Permissions alone are not enough for AI agents. Platforms need explicit boundaries, observable state and reconciliation with clear human escalation.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-13">
+<meta property="article:modified_time" content="2026-11-13">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/194a8b043e470d5f.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "AI agents need platform rules that can be enforced",
+  "description": "Permissions alone are not enough for AI agents. Platforms need explicit boundaries, observable state and reconciliation with clear human escalation.",
+  "datePublished": "2026-11-13",
+  "dateModified": "2026-11-13",
+  "url": "https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/194a8b043e470d5f.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://www.cncf.io/blog/2026/11/11/platform-engineering-needs-to-become-more-humanand-less/"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>AI agents need platform rules that can be enforced</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7526962208640098305">original ↗</a><br>
+  published: 2026-11-13 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/194a8b043e470d5f.jpg" alt="AI agents need platform rules that can be enforced" loading="lazy" decoding="async">
+</figure>
+
+<p>If a platform rule only exists in someone’s memory, it isn’t ready for AI agents. The rule may be familiar to the engineers who work on the platform every day. They may know when it applies, what exceptions are acceptable and who to ask when something looks wrong. But that knowledge is not yet a boundary the platform can enforce.</p>
+
+<p>The useful detail in the CNCF article [Platform engineering needs to become more human…and less](https://www.cncf.io/blog/2026/11/11/platform-engineering-needs-to-become-more-humanand-less/) is its call for <code>Kubernetes</code>-style control loops, alongside machine-readable policies and scoped identities. I see those as related requirements, not interchangeable ones. Each addresses a different part of what it means to let an agent act on a platform.</p>
+
+<p>A scoped identity limits the authority an agent has. Machine-readable policies make rules explicit enough for software to evaluate. A control loop adds something neither of those provides on its own: a way to keep checking whether the platform’s actual state remains within the boundaries we intended.</p>
+
+<p>Permissions define what an agent can touch. They do not tell us whether the platform is still in an acceptable state after it acts. An action can be permitted without its consequences being acceptable. That distinction matters because checking authority before an action and checking state after it answer different questions.</p>
+
+<p>This is why I would not treat a written instruction to an agent as sufficient protection. Instructions can communicate the intended behaviour, but communicating a rule is not the same as enforcing it. <strong>Intent isn’t enforcement.</strong> The platform needs a way to detect a departure from that intent and determine what happens next.</p>
+
+<p>For teams moving agents into production, I would treat <em>reconciliation</em> as a design requirement. By that I mean a continuing process of comparing observed state with acceptable state, then responding to the difference. It is not just a check that runs before access is granted, or an assumption that a successful operation left everything as it should be.</p>
+
+<p>The first part is defining acceptable state clearly enough to evaluate it. A rule that depends on someone recognising that something feels wrong still relies on memory and judgment. Some boundaries can be expressed precisely; others need a human decision. Making that distinction explicit is part of the design, rather than something to discover after an agent has acted.</p>
+
+<p>The next part is observing changes. A definition of acceptable state has limited value if nothing compares it with what is actually happening. The point of the control loop is that the platform continues to look. It does not assume that an earlier check, an approved action or a well-written instruction guarantees an acceptable state indefinitely.</p>
+
+<p>Then comes the response. I would decide which deviations can be corrected automatically and which should be escalated to a human. Those are different responsibilities. Detecting a deviation does not automatically mean the system should have authority to resolve it, and permission to make a correction does not remove the need to define when that correction is appropriate.</p>
+
+<p>Automatic correction needs boundaries of its own. Otherwise, the same problem has simply moved from the agent taking the original action to the mechanism trying to repair it. Where a response requires judgment, escalation should be an intended path through the system, not an admission that the automation has failed.</p>
+
+<p>This also helps the engineer improvising under pressure. People should not have to reconstruct every platform constraint from memory while deciding how to respond. Explicit policies and observable boundaries provide a firmer basis for that decision. They do not eliminate judgment; they make it clearer where judgment is still needed.</p>
+
+<p>That is the lesson I take from this: encode the boundaries people should not have to remember. Give agents scoped authority, but do not confuse that authority with evidence that the platform remains acceptable. Define the state that matters, keep observing it, and make correction and escalation deliberate. That leaves people to focus on the decisions that cannot responsibly be reduced to a rule.</p>
+
+<p class="source-link">Originally covered at <a href="https://www.cncf.io/blog/2026/11/11/platform-engineering-needs-to-become-more-humanand-less/" rel="noopener">cncf.io ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
