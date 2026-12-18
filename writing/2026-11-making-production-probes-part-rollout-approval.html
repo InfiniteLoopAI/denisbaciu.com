@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making production probes part of rollout approval — Denis Baciu</title>
+<meta name="description" content="Why I expect production probes to become rollout gates, and how to judge whether they catch DNS regressions without excessive false blocks.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-making-production-probes-part-rollout-approval.html">
+<meta property="og:title" content="Making production probes part of rollout approval">
+<meta property="og:description" content="Why I expect production probes to become rollout gates, and how to judge whether they catch DNS regressions without excessive false blocks.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-making-production-probes-part-rollout-approval.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-27">
+<meta property="article:modified_time" content="2026-11-27">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/5d5fe71165b639ea.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Making production probes part of rollout approval",
+  "description": "Why I expect production probes to become rollout gates, and how to judge whether they catch DNS regressions without excessive false blocks.",
+  "datePublished": "2026-11-27",
+  "dateModified": "2026-11-27",
+  "url": "https://denisbaciu.com/writing/2026-11-making-production-probes-part-rollout-approval.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-making-production-probes-part-rollout-approval.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/5d5fe71165b639ea.png",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://blog.cloudflare.com/probing-dns-at-cloudflare"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Making production probes part of rollout approval</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7532036636839280641">original ↗</a><br>
+  published: 2026-11-27 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/5d5fe71165b639ea.png" alt="Making production probes part of rollout approval" loading="lazy" decoding="async">
+</figure>
+
+<p>Over the next year, I expect more platform teams to make continuous production probes part of rollout approval, rather than treating them as another dashboard. The important change is not simply running more checks. It is giving those checks a direct role in deciding whether a deployment should proceed.</p>
+
+<p>Cloudflare’s DNS extension to <code>Flamingo</code>, described in [Probing DNS at Cloudflare](https://blog.cloudflare.com/probing-dns-at-cloudflare), is a useful signal. Automated tests run from every data center against authoritative nameservers and public resolvers, checking performance and propagation delays. Detected issues can automatically block rollouts before customers are affected. That connection between observation and action is the part I think deserves attention.</p>
+
+<p>A dashboard and a rollout gate can use the same measurements while serving different purposes. A dashboard makes a condition visible and leaves someone to decide what to do about it. A gate makes that decision part of the deployment process. The measurement is no longer only evidence to inspect; it becomes an input to whether a change is allowed to continue.</p>
+
+<p><strong>A production probe becomes more valuable when it can stop a release, not just explain why requests failed afterward.</strong> That does not make dashboards unnecessary. Engineers still need to understand what a check observed and why it matters. But it moves some of the value of testing earlier, from diagnosing customer-visible failures toward preventing a rollout from reaching that point.</p>
+
+<p>DNS makes the coverage question concrete. Tests against authoritative nameservers and public resolvers examine different parts of the resolution path. Running them from every data center also gives the checks a distributed perspective. Performance and propagation delays matter because a rollout decision needs more than a narrow answer to whether one query succeeded from one location.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-945e19ee4be8.webp" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>For teams modernizing distributed platforms, though, broad coverage is only part of the work. Once a probe can block a deployment, its failure has an operational consequence. A check that was useful as a warning may not automatically be suitable as a gate. I would separate the question of what is worth measuring from the question of what is strong enough evidence to stop a rollout.</p>
+
+<p>That is where the practical question sits: which probe failures justify blocking? The answer needs to account for what failed, how widely it failed, and whether the observation is sufficiently clear to act on. These are decisions about the meaning of the measurement, not just the existence of a test. Adding coverage does not, by itself, settle them.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-4338baf6ecf4.webp" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>I would also treat routine overrides as a warning about the gate itself. Engineers need a way to deal with a block that does not warrant stopping a release. But if overriding becomes the normal response, the gate is no longer providing dependable deployment control. It may still produce useful observations while failing at the job it was given.</p>
+
+<p>That does not mean every override proves a false block, or every blocked rollout proves that a customer incident was prevented. Both need context. A useful assessment has to distinguish between a gate catching a meaningful regression and a gate interrupting work without a corresponding benefit. Otherwise, the same count can support very different conclusions.</p>
+
+<p>The signal I will watch is whether probe-driven gates catch DNS regressions early without excessive false blocks. I would track blocked rollouts, override frequency, and customer-visible DNS incidents together. Blocked rollouts show when the control intervened. Override frequency helps reveal whether engineers accept those interventions. Customer-visible incidents keep the assessment tied to the failures the checks are meant to help prevent.</p>
+
+<p>Probe volume alone cannot answer that question. More checks may improve coverage, but the outcome that matters is a more dependable rollout decision. My expectation is that production probing will increasingly become part of deployment control. The test of that shift will be whether teams can make those controls both protective enough to matter and credible enough that engineers do not routinely work around them.</p>
+
+<p class="source-link">Originally covered at <a href="https://blog.cloudflare.com/probing-dns-at-cloudflare" rel="noopener">blog.cloudflare.com ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
