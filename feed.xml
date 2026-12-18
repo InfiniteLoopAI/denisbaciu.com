@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:27:34 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:27:55 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -20,6 +20,13 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-microsoft-s-mcp-server-admins.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <description>Giving an agent read access to an admin system is one decision. Letting it change identities is a different authorization problem.</description>
+    </item>
+    <item>
+      <title>Agent approval is not the same as least privilege</title>
+      <link>https://denisbaciu.com/writing/2026-12-agent-approval-not-same-least-privilege.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-agent-approval-not-same-least-privilege.html</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Microsoft’s MCP server for IT admins highlights why human approval and task-scoped permissions are separate controls for agent authority.</description>
     </item>
     <item>
       <title>What to Modernise, Retain, or Retire in the Age of AI</title>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-platform-engineering-needs-become-more-human.html</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
       <description>If a platform rule only exists in someone’s memory, it isn’t ready for AI agents.</description>
-    </item>
-    <item>
-      <title>AI agents need platform rules that can be enforced</title>
-      <link>https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html</guid>
-      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Permissions alone are not enough for AI agents. Platforms need explicit boundaries, observable state and reconciliation with clear human escalation.</description>
     </item>
   </channel>
 </rss>
