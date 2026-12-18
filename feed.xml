@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:25:18 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:25:46 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -62,6 +62,13 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-sashiko-lessons-building-agentic-code-review.html</guid>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
       <description>AI code review needs a verification budget more than a bigger prompt. Google’s Sashiko separates bug finding from verification, using per-bug deep check…</description>
+    </item>
+    <item>
+      <title>AI code review needs a verification budget</title>
+      <link>https://denisbaciu.com/writing/2026-11-ai-code-review-needs-verification-budget.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-code-review-needs-verification-budget.html</guid>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Why AI code reviewers need a separate verification stage, and why false positives and downstream fixes matter alongside review throughput.</description>
     </item>
     <item>
       <title>Google, Amazon and Microsoft: Three API Estates, and What a Source of</title>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-redundancy-not-proof-recovery-works.html</guid>
       <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
       <description>Google’s London outage shows why failover plans need testing through the full recovery sequence, including when equipment is already under maintenance.</description>
-    </item>
-    <item>
-      <title>Google explains why its London backup generators failed</title>
-      <link>https://denisbaciu.com/writing/2026-11-google-explains-london-backup-generators-failed.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-google-explains-london-backup-generators-failed.html</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Redundant power feeds and backup generators should keep a data centre running through a power failure. Google’s London outage shows why that expectation…</description>
     </item>
   </channel>
 </rss>
