@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:24:34 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:24:57 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -78,6 +78,13 @@
       <description>United’s restrictions on unauthorized personal AI agents highlight the risk I’d prioritize: unintended purchases, not model accuracy.</description>
     </item>
     <item>
+      <title>Preventing unintended purchases by personal AI agents</title>
+      <link>https://denisbaciu.com/writing/2026-11-preventing-unintended-purchases-personal-ai-agents.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-preventing-unintended-purchases-personal-ai-agents.html</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Why I would make delegated identity, explicit purchase approval, safe retries and audit trails release criteria for transactional AI agents.</description>
+    </item>
+    <item>
       <title>Platform engineering needs to become more human…and less</title>
       <link>https://denisbaciu.com/writing/2026-11-platform-engineering-needs-become-more-human.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-platform-engineering-needs-become-more-human.html</guid>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-saving-time-making-work-longer.html</guid>
       <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
       <description>AI adoption targets are the wrong productivity targets.</description>
-    </item>
-    <item>
-      <title>AI adoption is not an engineering productivity target</title>
-      <link>https://denisbaciu.com/writing/2026-11-ai-adoption-not-engineering-productivity-target.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-adoption-not-engineering-productivity-target.html</guid>
-      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Measure delivery lead time, review burden, rework and defects before treating wider AI adoption as an engineering productivity gain.</description>
     </item>
   </channel>
 </rss>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preventing unintended purchases by personal AI agents — Denis Baciu</title>
+<meta name="description" content="Why I would make delegated identity, explicit purchase approval, safe retries and audit trails release criteria for transactional AI agents.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-preventing-unintended-purchases-personal-ai-agents.html">
+<meta property="og:title" content="Preventing unintended purchases by personal AI agents">
+<meta property="og:description" content="Why I would make delegated identity, explicit purchase approval, safe retries and audit trails release criteria for transactional AI agents.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-preventing-unintended-purchases-personal-ai-agents.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-16">
+<meta property="article:modified_time" content="2026-11-16">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/d1b14f336b5ef110.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Preventing unintended purchases by personal AI agents",
+  "description": "Why I would make delegated identity, explicit purchase approval, safe retries and audit trails release criteria for transactional AI agents.",
+  "datePublished": "2026-11-16",
+  "dateModified": "2026-11-16",
+  "url": "https://denisbaciu.com/writing/2026-11-preventing-unintended-purchases-personal-ai-agents.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-preventing-unintended-purchases-personal-ai-agents.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/d1b14f336b5ef110.jpg",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://www.computerworld.com/article/4248152/united-airlines-becomes-the-latest-enterprise-to-shut-its-door-to-customer-bots.html"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Preventing unintended purchases by personal AI agents</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7528004080963846145">original ↗</a><br>
+  published: 2026-11-16 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/d1b14f336b5ef110.jpg" alt="Preventing unintended purchases by personal AI agents" loading="lazy" decoding="async">
+</figure>
+
+<p>United’s restrictions on unauthorized personal AI agents highlight the risk I would prioritize when opening transactional systems to agents: unintended purchases, not model accuracy. Accuracy matters, but it does not answer the question that matters at the point of purchase: did the customer authorize this particular transaction?</p>
+
+<p>An agent can understand a request, find a suitable flight and still cross a boundary the customer did not intend it to cross. Permission to search is not permission to spend. A system that treats those permissions as interchangeable leaves too much to the agent’s interpretation.</p>
+
+<p>I would start with the transaction controls rather than treating them as a later addition to the agent experience. <strong>The system should enforce what the customer authorized, not merely trust the agent to infer it.</strong> That requires clear boundaries around identity, approval, retries and evidence.</p>
+
+<h2>Distinguish the customer from the agent</h2>
+
+<p>The first requirement is <em>delegated identity</em>: the system needs to distinguish the customer from the agent acting on the customer’s behalf. Knowing which account is involved is not enough. It also needs to know who is taking an action and what authority the customer gave them.</p>
+
+<p>I would record exactly which actions the customer authorized. Authority to browse available itineraries should not silently become authority to buy one. The distinction needs to exist in the transactional system, not just in the conversation between the customer and the agent.</p>
+
+<p>This makes authorization something the system can check. Instead of relying on a broad assumption that the agent represents the customer in every respect, each consequential action can be checked against the permission actually granted.</p>
+
+<h2>Keep browsing separate from buying</h2>
+
+<p>Browsing and buying should be separate capabilities. An agent may need room to compare options without repeatedly asking for permission, but committing a purchase is a different kind of action. I would require explicit customer approval tied to the final price and itinerary before that commitment happens.</p>
+
+<p>The word <em>final</em> matters. Approval of a general plan or an earlier option does not establish approval of whatever reaches the purchase step. The system needs to connect the customer’s decision to the specific transaction it is about to execute.</p>
+
+<p>If the price or itinerary changes, the earlier approval should not simply carry over. Otherwise, the approval step becomes a formality rather than a meaningful boundary. The point is not to add a confirmation screen for its own sake; it is to ensure that the purchase matches the customer’s consent.</p>
+
+<h2>Make retries safe</h2>
+
+<p>Timeouts happen. When an agent submits a purchase request and does not receive a response, it cannot safely assume that nothing happened. The request may have failed before the purchase, or the purchase may have completed without the response reaching the agent.</p>
+
+<p>I would require idempotency keys so that retrying the same intended transaction does not create another purchase. That is a transaction property, not something to leave to the model’s judgment about whether it should try again.</p>
+
+<p>Clear status responses are the other half of this requirement. The agent needs a reliable way to establish the outcome of its request. An ambiguous response leaves it choosing between retrying and stopping without knowing whether either choice serves the customer.</p>
+
+<h2>Keep evidence without exposing unnecessary data</h2>
+
+<p>I would also require an audit trail that links customer consent, agent actions and transaction outcomes. Those records should make it possible to follow the chain from what the customer approved to what the agent requested and what the system actually did.</p>
+
+<p>That does not mean exposing account data unnecessarily. The goal is evidence of authority and execution, not unrestricted access to the customer’s account. Auditability and limited data exposure need to be designed together.</p>
+
+<p>For teams opening transactional systems to agents, I consider these release criteria—not safeguards to add after the pilot. Improving model accuracy does not replace any of them. Before an agent can commit a purchase, the system should be able to establish its authority, verify the customer’s approval, handle retries safely and account for the outcome.</p>
+
+<p class="source-link">Originally covered at <a href="https://www.computerworld.com/article/4248152/united-airlines-becomes-the-latest-enterprise-to-shut-its-door-to-customer-bots.html" rel="noopener">computerworld.com ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
