@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:21:28 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:22:59 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -113,6 +113,13 @@
       <description>AI adoption targets are the wrong productivity targets.</description>
     </item>
     <item>
+      <title>AI adoption is not an engineering productivity target</title>
+      <link>https://denisbaciu.com/writing/2026-11-ai-adoption-not-engineering-productivity-target.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-adoption-not-engineering-productivity-target.html</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Measure delivery lead time, review burden, rework and defects before treating wider AI adoption as an engineering productivity gain.</description>
+    </item>
+    <item>
       <title>AI vendor exit planning starts before the contract is signed</title>
       <link>https://denisbaciu.com/writing/2026-11-ai-vendor-exit-planning-starts-before.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-vendor-exit-planning-starts-before.html</guid>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-10-schema-registry-ai-agents-lakehouse.html</guid>
       <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
       <description>Oracle&#x27;s Business Semantic Layer gives AI agents a queryable contract over Iceberg tables, much like a schema registry does for event streams.</description>
-    </item>
-    <item>
-      <title>OpenAI on Google Cloud: procurement win, operational cost</title>
-      <link>https://denisbaciu.com/writing/2026-10-openai-google-cloud-procurement-win-operational.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-10-openai-google-cloud-procurement-win-operational.html</guid>
-      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Why putting OpenAI on GCP makes sense for commitments and leverage, but adds a second control plane and latency considerations.</description>
     </item>
   </channel>
 </rss>
