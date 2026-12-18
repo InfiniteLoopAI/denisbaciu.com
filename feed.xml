@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:27:55 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:28:07 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -15,25 +15,11 @@
       <description>Why cloud resilience depends on mapping shared dependencies, testing recovery without a code repository and keeping vendor-risk ownership clear.</description>
     </item>
     <item>
-      <title>Microsoft&#x27;s MCP Server for IT Admins</title>
-      <link>https://denisbaciu.com/writing/2026-12-microsoft-s-mcp-server-admins.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-microsoft-s-mcp-server-admins.html</guid>
-      <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Giving an agent read access to an admin system is one decision. Letting it change identities is a different authorization problem.</description>
-    </item>
-    <item>
       <title>Agent approval is not the same as least privilege</title>
       <link>https://denisbaciu.com/writing/2026-12-agent-approval-not-same-least-privilege.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-agent-approval-not-same-least-privilege.html</guid>
       <pubDate>Mon, 14 Dec 2026 00:00:00 +0000</pubDate>
       <description>Microsoft’s MCP server for IT admins highlights why human approval and task-scoped permissions are separate controls for agent authority.</description>
-    </item>
-    <item>
-      <title>What to Modernise, Retain, or Retire in the Age of AI</title>
-      <link>https://denisbaciu.com/writing/2026-12-modernise-retain-retire-age-ai.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-modernise-retain-retire-age-ai.html</guid>
-      <pubDate>Fri, 11 Dec 2026 00:00:00 +0000</pubDate>
-      <description>AI can make a legacy system cheaper to understand and change. That does not automatically make it worth replacing.</description>
     </item>
     <item>
       <title>Cheaper legacy change does not make replacement the right choice</title>
@@ -50,25 +36,11 @@
       <description>I’d test AI code review on historical defects and validated changes before investing in custom tooling, measuring useful findings and engineer time.</description>
     </item>
     <item>
-      <title>Finding logic bugs without general-purpose bug oracles</title>
-      <link>https://denisbaciu.com/writing/2026-12-finding-logic-bugs-without-general-purpose.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-finding-logic-bugs-without-general-purpose.html</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 +0000</pubDate>
-      <description>The case for</description>
-    </item>
-    <item>
       <title>Frontier model access does not have to mean cloud inference</title>
       <link>https://denisbaciu.com/writing/2026-12-frontier-model-access-does-not-have.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-frontier-model-access-does-not-have.html</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
       <description>AWS AI Factories separate frontier model access from inference location, giving regulated firms another option without settling governance or cost.</description>
-    </item>
-    <item>
-      <title>AWS brings Anthropic and OpenAI models to on-premises data centers</title>
-      <link>https://denisbaciu.com/writing/2026-12-aws-brings-anthropic-openai-models-premises.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-12-aws-brings-anthropic-openai-models-premises.html</guid>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>A common planning assumption is that adopting frontier models means moving inference to the public cloud.</description>
     </item>
     <item>
       <title>Model upgrades need evidence, not just working interfaces</title>
@@ -78,32 +50,11 @@
       <description>I apply database-driver release discipline to model upgrades: reproducible configurations, behavioural tests, clear ownership and an exit path.</description>
     </item>
     <item>
-      <title>Your Model Is a Dependency</title>
-      <link>https://denisbaciu.com/writing/2026-11-model-dependency.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-model-dependency.html</guid>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
-      <description>A model upgrade deserves the same scrutiny as a database driver upgrade: unchanged method signatures do not prove unchanged behaviour.</description>
-    </item>
-    <item>
-      <title>Probing DNS at Cloudflare</title>
-      <link>https://denisbaciu.com/writing/2026-11-probing-dns-cloudflare.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-probing-dns-cloudflare.html</guid>
-      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Over the next year, I expect more platform teams to make continuous production probes part of rollout approval, rather than just another dashboard.</description>
-    </item>
-    <item>
       <title>Making production probes part of rollout approval</title>
       <link>https://denisbaciu.com/writing/2026-11-making-production-probes-part-rollout-approval.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-making-production-probes-part-rollout-approval.html</guid>
       <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
       <description>Why I expect production probes to become rollout gates, and how to judge whether they catch DNS regressions without excessive false blocks.</description>
-    </item>
-    <item>
-      <title>Sashiko: Lessons from building an agentic code review system for Linux</title>
-      <link>https://denisbaciu.com/writing/2026-11-sashiko-lessons-building-agentic-code-review.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-sashiko-lessons-building-agentic-code-review.html</guid>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <description>AI code review needs a verification budget more than a bigger prompt. Google’s Sashiko separates bug finding from verification, using per-bug deep check…</description>
     </item>
     <item>
       <title>AI code review needs a verification budget</title>
@@ -113,25 +64,11 @@
       <description>Why AI code reviewers need a separate verification stage, and why false positives and downstream fixes matter alongside review throughput.</description>
     </item>
     <item>
-      <title>Google, Amazon and Microsoft: Three API Estates, and What a Source of</title>
-      <link>https://denisbaciu.com/writing/2026-11-google-amazon-microsoft-three-api-estates.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-google-amazon-microsoft-three-api-estates.html</guid>
-      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>An API catalog can be consistent and still leave an AI agent guessing about how to get work done.</description>
-    </item>
-    <item>
       <title>An API catalog is not an agent workflow</title>
       <link>https://denisbaciu.com/writing/2026-11-api-catalog-not-agent-workflow.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-api-catalog-not-agent-workflow.html</guid>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
       <description>A consistent API catalog is a baseline. AI agents also need explicit rules for action sequencing, spending, retries, and interface changes.</description>
-    </item>
-    <item>
-      <title>United Airlines becomes the latest enterprise to shut its door to cust</title>
-      <link>https://denisbaciu.com/writing/2026-11-united-airlines-becomes-latest-enterprise-shut.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-united-airlines-becomes-latest-enterprise-shut.html</guid>
-      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
-      <description>United’s restrictions on unauthorized personal AI agents highlight the risk I’d prioritize: unintended purchases, not model accuracy.</description>
     </item>
     <item>
       <title>Preventing unintended purchases by personal AI agents</title>
@@ -141,11 +78,74 @@
       <description>Why I would make delegated identity, explicit purchase approval, safe retries and audit trails release criteria for transactional AI agents.</description>
     </item>
     <item>
-      <title>Platform engineering needs to become more human…and less</title>
-      <link>https://denisbaciu.com/writing/2026-11-platform-engineering-needs-become-more-human.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-platform-engineering-needs-become-more-human.html</guid>
+      <title>AI agents need platform rules that can be enforced</title>
+      <link>https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-agents-need-platform-rules-can.html</guid>
       <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
-      <description>If a platform rule only exists in someone’s memory, it isn’t ready for AI agents.</description>
+      <description>Permissions alone are not enough for AI agents. Platforms need explicit boundaries, observable state and reconciliation with clear human escalation.</description>
+    </item>
+    <item>
+      <title>Why deferred security work needs a fresh priority review</title>
+      <link>https://denisbaciu.com/writing/2026-11-deferred-security-work-needs-fresh-priority.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-deferred-security-work-needs-fresh-priority.html</guid>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI changes the cost of leaving systems exposed. I would review accepted risks and fund targeted remediation before adding scanners or approving rewrites.</description>
+    </item>
+    <item>
+      <title>Faster AI implementation still needs agreed behaviour</title>
+      <link>https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI agents can write code faster, but correctness still depends on agreed behaviour. Why I think EXACT is worth evaluating beyond implementation speed.</description>
+    </item>
+    <item>
+      <title>Redundancy is not proof that recovery works</title>
+      <link>https://denisbaciu.com/writing/2026-11-redundancy-not-proof-recovery-works.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-redundancy-not-proof-recovery-works.html</guid>
+      <pubDate>Sat, 07 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Google’s London outage shows why failover plans need testing through the full recovery sequence, including when equipment is already under maintenance.</description>
+    </item>
+    <item>
+      <title>AI adoption is not an engineering productivity target</title>
+      <link>https://denisbaciu.com/writing/2026-11-ai-adoption-not-engineering-productivity-target.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-adoption-not-engineering-productivity-target.html</guid>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Measure delivery lead time, review burden, rework and defects before treating wider AI adoption as an engineering productivity gain.</description>
+    </item>
+    <item>
+      <title>AI vendor exit planning starts before the contract is signed</title>
+      <link>https://denisbaciu.com/writing/2026-11-ai-vendor-exit-planning-starts-before.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-ai-vendor-exit-planning-starts-before.html</guid>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Enterprise AI teams need vendor exit plans built into contracts—data export rights, abstraction layers, and failover drills—before signing.</description>
+    </item>
+    <item>
+      <title>The hard part isn&#x27;t the model choice; it&#x27;s the harness</title>
+      <link>https://denisbaciu.com/writing/2026-11-hard-part-isn-t-model-choice.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-hard-part-isn-t-model-choice.html</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Why managed orchestration and governance, not model selection, determine whether agentic AI scales inside an enterprise.</description>
+    </item>
+    <item>
+      <title>Right-sizing telemetry budgets, not just collecting everything</title>
+      <link>https://denisbaciu.com/writing/2026-10-right-sizing-telemetry-budgets-not-just.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-10-right-sizing-telemetry-budgets-not-just.html</guid>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Enterprise observability is moving from collecting everything to right-sized telemetry budgets, with lower cost and shorter resolution times the goals.</description>
+    </item>
+    <item>
+      <title>A Schema Registry for AI Agents on the Lakehouse</title>
+      <link>https://denisbaciu.com/writing/2026-10-schema-registry-ai-agents-lakehouse.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-10-schema-registry-ai-agents-lakehouse.html</guid>
+      <pubDate>Thu, 29 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Oracle&#x27;s Business Semantic Layer gives AI agents a queryable contract over Iceberg tables, much like a schema registry does for event streams.</description>
+    </item>
+    <item>
+      <title>OpenAI on Google Cloud: procurement win, operational cost</title>
+      <link>https://denisbaciu.com/writing/2026-10-openai-google-cloud-procurement-win-operational.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-10-openai-google-cloud-procurement-win-operational.html</guid>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Why putting OpenAI on GCP makes sense for commitments and leverage, but adds a second control plane and latency considerations.</description>
     </item>
   </channel>
 </rss>
