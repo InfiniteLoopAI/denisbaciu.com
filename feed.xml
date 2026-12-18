@@ -5,7 +5,7 @@
     <link>https://denisbaciu.com/</link>
     <description>Writing on industrialising AI in financial services — taking proof-of-concepts into production.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 22:23:23 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 22:23:48 +0000</lastBuildDate>
     <atom:link href="https://denisbaciu.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>Cloud recovery needs an independent path, not more providers</title>
@@ -99,6 +99,13 @@
       <description>AI agents can increase implementation speed while leaving teams with more correctness to verify. That is the tension: generating code faster does not ma…</description>
     </item>
     <item>
+      <title>Faster AI implementation still needs agreed behaviour</title>
+      <link>https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html</link>
+      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 +0000</pubDate>
+      <description>AI agents can write code faster, but correctness still depends on agreed behaviour. Why I think EXACT is worth evaluating beyond implementation speed.</description>
+    </item>
+    <item>
       <title>Redundancy is not proof that recovery works</title>
       <link>https://denisbaciu.com/writing/2026-11-redundancy-not-proof-recovery-works.html</link>
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-redundancy-not-proof-recovery-works.html</guid>
@@ -139,13 +146,6 @@
       <guid isPermaLink="true">https://denisbaciu.com/writing/2026-11-hard-part-isn-t-model-choice.html</guid>
       <pubDate>Sun, 01 Nov 2026 00:00:00 +0000</pubDate>
       <description>Why managed orchestration and governance, not model selection, determine whether agentic AI scales inside an enterprise.</description>
-    </item>
-    <item>
-      <title>Right-sizing telemetry budgets, not just collecting everything</title>
-      <link>https://denisbaciu.com/writing/2026-10-right-sizing-telemetry-budgets-not-just.html</link>
-      <guid isPermaLink="true">https://denisbaciu.com/writing/2026-10-right-sizing-telemetry-budgets-not-just.html</guid>
-      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Enterprise observability is moving from collecting everything to right-sized telemetry budgets, with lower cost and shorter resolution times the goals.</description>
     </item>
   </channel>
 </rss>

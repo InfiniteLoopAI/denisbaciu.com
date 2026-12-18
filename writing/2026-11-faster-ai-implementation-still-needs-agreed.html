@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster AI implementation still needs agreed behaviour — Denis Baciu</title>
+<meta name="description" content="AI agents can write code faster, but correctness still depends on agreed behaviour. Why I think EXACT is worth evaluating beyond implementation speed.">
+<link rel="canonical" href="https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html">
+<meta property="og:title" content="Faster AI implementation still needs agreed behaviour">
+<meta property="og:description" content="AI agents can write code faster, but correctness still depends on agreed behaviour. Why I think EXACT is worth evaluating beyond implementation speed.">
+<meta property="og:url" content="https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-08">
+<meta property="article:modified_time" content="2026-11-08">
+<meta property="og:image" content="https://denisbaciu.com/assets/writing/ff5bc7ae0cbf2ba1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Faster AI implementation still needs agreed behaviour",
+  "description": "AI agents can write code faster, but correctness still depends on agreed behaviour. Why I think EXACT is worth evaluating beyond implementation speed.",
+  "datePublished": "2026-11-08",
+  "dateModified": "2026-11-08",
+  "url": "https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://denisbaciu.com/writing/2026-11-faster-ai-implementation-still-needs-agreed.html"
+  },
+  "image": "https://denisbaciu.com/assets/writing/ff5bc7ae0cbf2ba1.webp",
+  "author": {
+    "@type": "Person",
+    "name": "Denis Baciu",
+    "url": "https://denisbaciu.com/"
+  },
+  "citation": "https://coding-is-like-cooking.info/2026/11/how-to-use-test-driven-development-with-ai-agents-without-lowering-code-quality/"
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/">Denis Baciu</a>
+    <nav>
+      <a href="/">home</a>
+      <a href="/writing/" aria-current="page">writing</a>
+      <a href="/projects/">projects</a>
+      <a href="/now.html">now</a>
+      <a href="/about.html">about</a>
+    </nav>
+    <span class="top-meta">canonical archive · est. 2026</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+<article class="article">
+
+<p class="eyebrow">Writing</p>
+
+<h1>Faster AI implementation still needs agreed behaviour</h1>
+
+<div class="prov">
+  source: <strong>linkedin</strong> — <a href="https://www.linkedin.com/feed/update/urn:li:share:7525138965125840896">original ↗</a><br>
+  published: 2026-11-08 · status: canonical · expanded from the original post
+</div>
+
+<figure class="lead">
+  <img src="/assets/writing/ff5bc7ae0cbf2ba1.webp" alt="Faster AI implementation still needs agreed behaviour" loading="lazy" decoding="async">
+</figure>
+
+<p>AI agents can increase implementation speed while leaving teams with more correctness to verify. That is the tension I keep coming back to: generating code faster does not make agreement on expected behaviour any easier. An implementation can arrive sooner without making the underlying requirement any clearer.</p>
+
+<p>I think about this like an API contract between two services. A provider returning HTTP <code>200</code> proves little if the consumer expected a different payload. The request completed successfully from the provider’s point of view, but that is not the same as the two services working together correctly. Both sides need an agreed contract before successful execution means anything.</p>
+
+<p>The important part of that analogy is where the agreement happens. Implementing either side does not settle what the contract should be. It turns an understanding of the contract into code. If those understandings differ, making both implementations faster only gets us to the disagreement sooner.</p>
+
+<p>Tests have the same limitation. They make expectations executable, but someone still has to decide what those expectations are. If an agent interprets an ambiguous requirement and writes both the implementation and its tests, the two can agree perfectly. A green build can validate the agent’s interpretation rather than the requirement.</p>
+
+<p>That does not make the tests useless. It limits what I can conclude from them. They can show that the implementation behaves as the assertions specify. They cannot, by themselves, establish that those assertions describe the behaviour the team intended. <strong>Agreement between code and tests is not the same as agreement on expected behaviour.</strong></p>
+
+<p>This is why I am more interested in how a workflow establishes expectations than in whether its prompt tells an agent to write tests first. The order of implementation and testing matters, but it does not resolve an ambiguity that both activities inherit. Asking for TDD does not, on its own, supply the missing agreement.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-56d049c88c51.png" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>The collaborative example mapping in <code>EXACT</code> interests me for that reason. The workflow combines human modeling, natural-language test lists, and predictive TDD. As described in [How to Use Test-Driven Development with AI Agents (Without Lowering Code Quality)](https://coding-is-like-cooking.info/2026/11/how-to-use-test-driven-development-with-ai-agents-without-lowering-code-quality/), it puts collaborative definition of behaviour into the development workflow rather than treating it as something a better coding prompt can replace.</p>
+
+<p>Concrete examples give that collaboration something specific to examine. A broad requirement can sound settled while leaving important cases open to interpretation. Discussing what should happen in a particular case makes those interpretations easier to compare. The point is not to produce more documentation for its own sake. It is to expose differences before they become implementation decisions.</p>
+
+<figure class="inline-image">
+  <img src="/assets/writing/article-64e8e6ab275a.png" alt="Illustration from the original article" loading="lazy" decoding="async">
+</figure>
+
+<p>Natural-language test lists also provide a way to discuss expected behaviour without starting with test code. I can review what a test is meant to establish separately from how it is implemented. That distinction matters when the agent will be responsible for turning an expectation into both executable checks and working code.</p>
+
+<p>The reported experiments show improved correctness and code quality compared with unguided vibe coding or plain TDD prompts. I take those results as a reason to evaluate the workflow, not as proof that it will produce the same improvement in every setting. The reported comparison is encouraging, but it does not remove the need to validate it against my own codebase.</p>
+
+<p>For an enterprise team, I would evaluate it against escaped defects and review effort, not just how quickly the agent finishes. Finishing implementation sooner is useful, but it is only part of the work. If reviewers still have to reconstruct the intended behaviour and identify assumptions hidden in the tests, that effort belongs in the evaluation too.</p>
+
+<p>I would want to know whether collaborative definition makes that verification easier and whether fewer defects escape. That brings me back to the API contract: agreeing on behaviour before implementing either side gives successful execution a shared meaning. <code>EXACT</code> makes that agreement part of the workflow. Its reported results make it worth testing; the outcome still needs to be established in the codebase where it will be used.</p>
+
+<p class="source-link">Originally covered at <a href="https://coding-is-like-cooking.info/2026/11/how-to-use-test-driven-development-with-ai-agents-without-lowering-code-quality/" rel="noopener">coding-is-like-cooking.info ↗</a></p>
+
+</article>
+
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© Denis Baciu</span>
+    <span><a href="/writing/">← back to the archive</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
